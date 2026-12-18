@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optics &amp; Ray Tracing Lab | Jimit Pandya</title>
+    <meta name="description" content="Interactive optics simulation covering concave and convex mirrors and lenses. Real-time ray tracing, NCERT formula derivations, and classroom gamification. Built by Jimit Pandya, MSc Physics.">
+    <meta name="author" content="Jimit Pandya">
+    <meta name="keywords" content="optics simulation, ray tracing, concave mirror, convex lens, NCERT Class 10 Light, reflection refraction, Jimit Pandya, physics simulation">
+    <link rel="canonical" href="https://Jimit21.github.io/physics-simulations/optics/">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="optics-style.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="watermark" aria-hidden="true">jimitportal.web.app</div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <a href="../index.html" class="back-link">All Simulations</a>
+                <div class="logo-divider"></div>
+                <div class="logo-text">
+                    <span class="logo-title">Optics & Ray Tracing Lab</span>
+                    <span class="logo-sub">Mirrors, Lenses & Gamification</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="https://jimitportal.web.app" target="_blank" rel="noopener" class="nav-link">My Portal</a>
+                <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+                <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener" class="nav-link nav-link-cta">Book Session</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="../index.html">All Simulations</a>
+        <a href="https://jimitportal.web.app" target="_blank" rel="noopener">My Portal</a>
+        <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener">Book Session</a>
+    </div>
+
+    <div class="optics-page-wrap">
+        <div class="optics-layout">
+
+            <!-- ======== SIDEBAR ======== -->
+            <div class="optics-sidebar">
+
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="lab" onclick="opticsSwitchMode('lab')">
+                        <span class="mode-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-3.2-6.8-2.1 2.1M7.3 16.7l-2.1 2.1m0-13.6 2.1 2.1m9.4 9.4 2.1 2.1"/></svg></span>Lab
+                    </button>
+                    <button class="mode-btn" data-mode="mystery" onclick="opticsSwitchMode('mystery')">
+                        <span class="mode-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>Detective
+                    </button>
+                    <button class="mode-btn" data-mode="classroom" onclick="opticsSwitchMode('classroom')">
+                        <span class="mode-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>Classroom VS
+                    </button>
+                </div>
+
+                <!-- Optics Type (shared across all modes) -->
+                <div class="panel-section">
+                    <div class="section-title">Optics Type</div>
+                    <div class="optics-type-grid">
+                        <button class="optics-type-btn active" data-type="concave-mirror" onclick="opticsSetType('concave-mirror')">
+                            Concave Mirror
+                        </button>
+                        <button class="optics-type-btn" data-type="convex-mirror" onclick="opticsSetType('convex-mirror')">
+                            Convex Mirror
+                        </button>
+                        <button class="optics-type-btn" data-type="convex-lens" onclick="opticsSetType('convex-lens')">
+                            Convex Lens
+                        </button>
+                        <button class="optics-type-btn" data-type="concave-lens" onclick="opticsSetType('concave-lens')">
+                            Concave Lens
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Parameters (shared across all modes) -->
+                <div class="panel-section">
+                    <div class="section-title">Parameters</div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Object Distance (u)</span>
+                            <span class="slider-value" id="val-u">25.0 cm</span>
+                        </div>
+                        <input type="range" class="slider" id="slider-u" min="2" max="40" value="25" step="0.5">
+                        <div class="slider-hint">Drag the object on canvas or use this slider</div>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Focal Length (f)</span>
+                            <span class="slider-value" id="val-f">10.0 cm</span>
+                        </div>
+                        <input type="range" class="slider" id="slider-f" min="3" max="20" value="10" step="0.5">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Object Height (h)</span>
+                            <span class="slider-value" id="val-h">3.0 cm</span>
+                        </div>
+                        <input type="range" class="slider" id="slider-h" min="1" max="6" value="3" step="0.5">
+                    </div>
+                </div>
+
+                <!-- ======== LAB MODE PANELS ======== -->
+                <div id="lab-controls">
+                    <!-- lab-only content goes here if needed -->
+                </div>
+
+                <!-- ======== MYSTERY MODE PANELS ======== -->
+                <div id="mystery-controls" style="display:none;">
+                    <div class="mystery-panel">
+                        <span class="mystery-level-badge">Case <span id="m-level">1</span></span>
+                        <div class="mystery-case-title" id="m-title">THE VANISHING ACT</div>
+                        <div class="mystery-challenge" id="m-story">Set your optics type, object distance, and focal length. Then hit FIRE LASER to test your theory!</div>
+                        <div class="mystery-score-display">
+                            <span class="mystery-score-label">Detective Score</span>
+                            <span class="mystery-score-val" id="m-score">0</span>
+                        </div>
+                        <button class="btn-fire" onclick="opticsFireMystery()">FIRE LASER</button>
+                    </div>
+                </div>
+
+                <!-- ======== CLASSROOM MODE PANELS ======== -->
+                <div id="classroom-controls" style="display:none;">
+                    <div class="classroom-panel">
+                        <div class="class-scoreboard">
+                            <div class="class-team class-team-a">
+                                <span class="class-team-name">Team A</span>
+                                <span class="class-team-score" id="c-score-a">0</span>
+                            </div>
+                            <div class="class-team class-team-b">
+                                <span class="class-team-name">Team B</span>
+                                <span class="class-team-score" id="c-score-b">0</span>
+                            </div>
+                        </div>
+                        <div class="class-round-info">Round <span id="c-round">1 / 5</span></div>
+                        <div class="class-turn-indicator class-turn-a" id="c-turn-box">
+                            <span id="c-turn">Team A</span>'s Turn
+                        </div>
+                        <div class="class-challenge-text">
+                            <div class="challenge-name" id="c-challenge-name">Press NEW GAME</div>
+                            <div class="challenge-desc" id="c-challenge-desc">to start the match!</div>
+                        </div>
+                        <button class="btn-fire" id="btn-cf" onclick="opticsClassFire()">FIRE LASER</button>
+                        <button class="btn-fire next" onclick="opticsNewGame()" style="margin-top:8px; background:linear-gradient(135deg,#22c55e,#06b6d4); box-shadow:0 4px 20px rgba(34,197,94,0.4);">NEW GAME</button>
+                    </div>
+                </div>
+
+                <!-- ======== IMAGE PROPERTIES (always visible) ======== -->
+                <div class="panel-section">
+                    <div class="section-title">Image Properties</div>
+                    <div class="image-props-grid">
+                        <div class="image-prop">
+                            <span class="image-prop-label">v (dist)</span>
+                            <span class="image-prop-value" id="out-v">&mdash;</span>
+                        </div>
+                        <div class="image-prop">
+                            <span class="image-prop-label">m (mag)</span>
+                            <span class="image-prop-value" id="out-m">&mdash;</span>
+                        </div>
+                        <div class="image-prop">
+                            <span class="image-prop-label">h' (height)</span>
+                            <span class="image-prop-value" id="out-hi">&mdash;</span>
+                        </div>
+                    </div>
+                    <div class="image-props-grid" style="margin-top:6px;">
+                        <div class="image-prop">
+                            <span class="image-prop-label">Nature</span>
+                            <span class="image-prop-value" id="out-nature">&mdash;</span>
+                        </div>
+                        <div class="image-prop">
+                            <span class="image-prop-label">Orientation</span>
+                            <span class="image-prop-value" id="out-orient">&mdash;</span>
+                        </div>
+                        <div class="image-prop">
+                            <span class="image-prop-label">Size</span>
+                            <span class="image-prop-value" id="out-size">&mdash;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======== LIVE FORMULA (always visible) ======== -->
+                <div class="formula-panel">
+                    <div class="formula-panel-title">Live NCERT Derivation</div>
+                    <div id="formula-panel"></div>
+                </div>
+
+                <!-- Credit -->
+                <div class="panel-credit">
+                    <span>Built by <a href="https://jimitportal.web.app" target="_blank" rel="noopener">Jimit Pandya</a></span>
+                    <span>MSc Physics, B.Ed</span>
+                    <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener" class="github-star-btn">Star on GitHub</a>
+                </div>
+            </div>
+
+            <!-- ======== CANVAS ======== -->
+            <div class="optics-main">
+                <div class="optics-canvas-container">
+                    <div class="optics-canvas-wrap">
+                        <canvas id="opticsCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- THEORY -->
+    <div class="explainer-section">
+        <div class="explainer-inner">
+            <h2 class="explainer-title">NCERT Optics Concepts Covered</h2>
+            <div class="explainer-grid">
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M16 4c-5 2-5 14 0 16"/></svg></div>
+                    <h3>Concave Mirror</h3>
+                    <p>Converging mirror used in torches, headlights, and shaving mirrors. Forms real or virtual images depending on object position relative to F and C.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><path d="M8 4c5 2 5 14 0 16"/></svg></div>
+                    <h3>Convex Mirror</h3>
+                    <p>Diverging mirror used as rear view mirrors. Always forms virtual, erect, diminished images providing a wider field of view.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 3c3.2 4 3.2 14 0 18c-3.2-4-3.2-14 0-18z"/></svg></div>
+                    <h3>Convex Lens</h3>
+                    <p>Converging lens used in cameras, microscopes, and the human eye. Forms real inverted images (object beyond F) or virtual magnified images (object within F).</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M7 3h10c-2.5 5-2.5 13 0 18H7c2.5-5 2.5-13 0-18z"/></svg></div>
+                    <h3>Concave Lens</h3>
+                    <p>Diverging lens used to correct myopia. Always forms virtual, erect, diminished images on the same side as the object.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><polyline points="4 17 10 11 14 15 20 7"/></svg></div>
+                    <h3>Mirror Formula</h3>
+                    <p>$$\frac{1}{v} + \frac{1}{u} = \frac{1}{f}$$<br>Magnification: $$m = -\frac{v}{u} = \frac{h'}{h}$$</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></div>
+                    <h3>Lens Formula &amp; Power</h3>
+                    <p>$$\frac{1}{v} - \frac{1}{u} = \frac{1}{f}$$<br>Power: $$P = \frac{1}{f \text{ (metres)}}$$ (unit: Dioptre)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span><strong>Optics & Ray Tracing Lab</strong></span>
+                <span>by <a href="https://jimitportal.web.app" target="_blank" rel="noopener">Jimit Pandya</a> | MSc Physics, B.Ed</span>
+            </div>
+            <div class="footer-right">
+                <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener">Hire Me</a>
+                <a href="https://jimitportal.web.app" target="_blank" rel="noopener">My Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../shared/shared.js"></script>
+    <script src="optics-sim.js"></script>
+</body>
+</html>

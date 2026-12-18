@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Local archives, drafts, and scratch scripts
+_archive/
+docs/
+presentation_materials/
+
+# Private rules and unobfuscated backup sources
+PROJECT_RULES.md
+*.source
+
+# Generated binary documents
+*.pdf
+
+# Publishing & local tooling
+publish.js
+package.json
+package-lock.json
+
+# Secrets & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

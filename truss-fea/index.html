@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Structural Truss FEA Simulator | Jimit Pandya</title>
+    <meta name="description" content="Interactive 2D finite element analysis (FEA) truss solver built from scratch using the Direct Stiffness Method in JavaScript. Compute nodal displacements, axial stress, strain, reactions, and factor of safety.">
+    <meta name="author" content="Jimit Pandya">
+    <link rel="canonical" href="https://jimit21.github.io/physics-simulations/truss-fea/">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="truss-fea.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="watermark" aria-hidden="true">jimitportal.web.app</div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <a href="../index.html" class="back-link">All Simulations</a>
+                <div class="logo-divider"></div>
+                <div class="logo-text">
+                    <span class="logo-title">2D Structural Truss FEA</span>
+                    <span class="logo-sub">Direct Stiffness Method Solver</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="https://jimitportal.web.app" target="_blank" rel="noopener" class="nav-link">My Portal</a>
+                <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+                <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener" class="nav-link nav-link-cta">Book Session</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="../index.html">All Simulations</a>
+        <a href="https://jimitportal.web.app" target="_blank" rel="noopener">My Portal</a>
+        <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener">Book Session</a>
+    </div>
+
+    <main class="fea-page-wrap">
+        <div class="fea-intro">
+            <div>
+                <h1 class="fea-title">2D Structural Truss FEA Solver</h1>
+                <p class="fea-subtitle">Real time finite element solver implementing the Direct Stiffness Method from first principles with zero external math libraries. Assembles the global stiffness matrix, enforces support boundary conditions, and solves nodal displacements via Gaussian elimination with partial pivoting.</p>
+            </div>
+            <span class="fea-badge">Open Source Solver</span>
+        </div>
+
+        <div class="fea-layout">
+            <!-- Controls Sidebar -->
+            <aside class="fea-sidebar">
+                <section class="fea-section">
+                    <div class="fea-section-title">Structure Preset</div>
+                    <div class="preset-grid">
+                        <button class="fea-btn active" data-preset="warren">Warren Bridge</button>
+                        <button class="fea-btn" data-preset="pratt">Pratt Bridge</button>
+                        <button class="fea-btn" data-preset="cantilever">Cantilever Crane</button>
+                        <button class="fea-btn" data-preset="fink">Fink Roof</button>
+                    </div>
+                </section>
+
+                <section class="fea-section">
+                    <div class="fea-section-title">Material &amp; Section</div>
+                    <select id="fea-material" class="material-select" aria-label="Material preset">
+                        <option value="steel">Structural Steel (A36)</option>
+                        <option value="aluminum">Aluminum 6061 T6</option>
+                        <option value="titanium">Titanium Ti 6Al 4V</option>
+                        <option value="timber">Douglas Fir Timber</option>
+                    </select>
+
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-E">Young's Modulus (E)</label>
+                            <span class="fea-slider-val" id="val-E">200 GPa</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-E" min="5" max="250" step="1" value="200">
+                    </div>
+
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-area">Cross Section Area (A)</label>
+                            <span class="fea-slider-val" id="val-area">12 cm2</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-area" min="2" max="50" step="1" value="12">
+                    </div>
+
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-yield">Yield Strength</label>
+                            <span class="fea-slider-val" id="val-yield">250 MPa</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-yield" min="30" max="900" step="5" value="250">
+                    </div>
+                </section>
+
+                <section class="fea-section">
+                    <div class="fea-section-title">External Loading</div>
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-load">Point Load (P)</label>
+                            <span class="fea-slider-val" id="val-load">80 kN</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-load" min="10" max="400" step="5" value="80">
+                    </div>
+
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-angle">Load Angle</label>
+                            <span class="fea-slider-val" id="val-angle">-90 deg</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-angle" min="-180" max="0" step="5" value="-90">
+                    </div>
+
+                    <div class="fea-slider-group">
+                        <div class="fea-slider-header">
+                            <label class="fea-slider-label" for="fea-scale">Deformation Scale</label>
+                            <span class="fea-slider-val" id="val-scale">60x</span>
+                        </div>
+                        <input type="range" class="fea-slider" id="fea-scale" min="1" max="200" step="1" value="60">
+                    </div>
+                </section>
+
+                <section class="fea-section">
+                    <div class="fea-section-title">Display Options</div>
+                    <div class="fea-toggle-grid">
+                        <label class="fea-check"><input type="checkbox" id="chk-ghost" checked> Ghost Mesh</label>
+                        <label class="fea-check"><input type="checkbox" id="chk-stress" checked> Stress (MPa)</label>
+                        <label class="fea-check"><input type="checkbox" id="chk-nodes"> Node IDs</label>
+                        <label class="fea-check"><input type="checkbox" id="chk-reactions" checked> Reactions</label>
+                    </div>
+                    <div class="fea-action-row">
+                        <button class="fea-btn fea-btn-primary" id="btn-animate">Animate Load</button>
+                        <button class="fea-btn" id="btn-reset">Reset</button>
+                    </div>
+                </section>
+
+                <section class="fea-section">
+                    <div class="fea-section-title">Member Inspector</div>
+                    <div class="fea-inspector" id="fea-inspector">
+                        Click or hover any member on the canvas to inspect axial force, stress, strain, and Factor of Safety.
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Canvas & Results -->
+            <div class="fea-main">
+                <section class="fea-canvas-card">
+                    <div class="fea-canvas-toolbar">
+                        <span>Click any free node to move the applied load.</span>
+                        <div class="fea-legend-bar">
+                            <span id="legend-min">Comp</span>
+                            <div class="legend-gradient" aria-label="Stress heatmap legend"></div>
+                            <span id="legend-max">Tens</span>
+                        </div>
+                    </div>
+                    <div class="fea-canvas-wrap">
+                        <canvas id="fea-canvas"></canvas>
+                    </div>
+                    <div class="fea-status-banner" id="fea-banner">
+                        <span id="fea-banner-text">Solver ready.</span>
+                        <span id="fea-banner-meta">Active Load Node: N2</span>
+                    </div>
+                </section>
+
+                <section class="fea-kpi-grid">
+                    <div class="fea-kpi-card">
+                        <div class="fea-kpi-label">Max Displacement</div>
+                        <div class="fea-kpi-value" id="kpi-disp">0.00 mm</div>
+                        <div class="fea-kpi-sub" id="kpi-disp-sub">At Node N0</div>
+                    </div>
+                    <div class="fea-kpi-card">
+                        <div class="fea-kpi-label">Peak Axial Stress</div>
+                        <div class="fea-kpi-value" id="kpi-stress">0.0 MPa</div>
+                        <div class="fea-kpi-sub" id="kpi-stress-sub">Member M1</div>
+                    </div>
+                    <div class="fea-kpi-card">
+                        <div class="fea-kpi-label">Min Factor of Safety</div>
+                        <div class="fea-kpi-value" id="kpi-fos">0.00</div>
+                        <div class="fea-kpi-sub" id="kpi-fos-sub">Yield: 250 MPa</div>
+                    </div>
+                    <div class="fea-kpi-card">
+                        <div class="fea-kpi-label">Equilibrium Residual</div>
+                        <div class="fea-kpi-value" id="kpi-eq">0.0 kN</div>
+                        <div class="fea-kpi-sub" id="kpi-eq-sub">Load: 80.0 kN</div>
+                    </div>
+                </section>
+
+                <section class="fea-table-card">
+                    <div class="fea-table-header">
+                        <h2>Member Results Table</h2>
+                        <span style="font-size:0.76rem;color:var(--text-muted);">Positive = Tension, Negative = Compression</span>
+                    </div>
+                    <div class="fea-table-scroll">
+                        <table class="fea-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nodes</th>
+                                    <th>L (m)</th>
+                                    <th>Force (kN)</th>
+                                    <th>Stress (MPa)</th>
+                                    <th>Strain (uE)</th>
+                                    <th>dL (mm)</th>
+                                    <th>FOS</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fea-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="fea-theory-grid">
+            <article class="fea-theory-card">
+                <h3>Direct Stiffness Formulation</h3>
+                <p>Each pin jointed bar element contributes a 4 by 4 stiffness matrix transformed from local axial coordinates into global XY coordinates using direction cosines \(c = \cos\theta\) and \(s = \sin\theta\).</p>
+                <div class="fea-math-box">$$ k_e = \frac{EA}{L} \begin{bmatrix} c^2 & cs & -c^2 & -cs \\ cs & s^2 & -cs & -s^2 \\ -c^2 & -cs & c^2 & cs \\ -cs & -s^2 & -cs & s^2 \end{bmatrix} $$</div>
+            </article>
+            <article class="fea-theory-card">
+                <h3>Linear System &amp; Reactions</h3>
+                <p>Assembling all elements yields \(K u = F\). Applying pin and roller boundary conditions partitions the free degrees of freedom, which are solved using Gaussian elimination with partial pivoting. Support reactions follow from \(R = K u - F\).</p>
+                <div class="fea-math-box">$$ K_{ff}\, u_f = F_f \qquad R = K u - F $$</div>
+            </article>
+            <article class="fea-theory-card">
+                <h3>Stress, Strain &amp; Safety Factor</h3>
+                <p>Axial elongation gives engineering strain \(\varepsilon = \Delta L / L\), Hooke's law yields axial stress \(\sigma = E\varepsilon\), and the Factor of Safety compares material yield strength against peak absolute stress.</p>
+                <div class="fea-math-box">$$ \sigma = E \frac{\Delta L}{L} \qquad \text{FOS} = \frac{\sigma_y}{|\sigma|} $$</div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span><strong>2D Structural Truss FEA Simulator</strong></span>
+                <span>by <a href="https://jimitportal.web.app" target="_blank" rel="noopener">Jimit Pandya</a> | MSc Physics, B.Ed</span>
+            </div>
+            <div class="footer-right">
+                <a href="https://github.com/Jimit21/physics-simulations" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://jimitportal.web.app/booking.html" target="_blank" rel="noopener">Hire Me</a>
+                <a href="https://jimitportal.web.app" target="_blank" rel="noopener">My Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../shared/shared.js"></script>
+    <script src="truss-fea.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+/* ============================================================
+   OPTICS SIMULATION STYLES v2 — Jimit Pandya
+   Premium Neon Laser Aesthetics
+   Copyright (c) 2026 Jimit Pandya. All rights reserved.
+   ============================================================ */
+
+/* --- Mode Selector --- */
+.mode-selector {
+    display: flex;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.mode-btn {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #94a3b8;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    line-height: 1.4;
+}
+.mode-btn:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
+.mode-btn.active {
+    background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(139,92,246,0.2));
+    color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56,189,248,0.15);
+}
+.mode-btn .mode-icon { display: block; font-size: 1.2rem; margin-bottom: 2px; }
+
+/* --- Optics Type Selector --- */
+.optics-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+.optics-type-btn {
+    padding: 10px 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    color: #cbd5e1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    line-height: 1.3;
+}
+.optics-type-btn:hover { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.2); }
+.optics-type-btn.active {
+    background: rgba(56,189,248,0.15);
+    border-color: rgba(56,189,248,0.4);
+    color: #38bdf8;
+    box-shadow: inset 0 0 12px rgba(56,189,248,0.08);
+}
+
+/* --- Formula Panel --- */
+.formula-panel {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(251, 191, 36, 0.15);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 0.5rem;
+}
+.formula-panel-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #fbbf24;
+    margin-bottom: 8px;
+}
+.formula-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.78rem;
+}
+.formula-step:last-child { border-bottom: none; }
+.formula-label { color: #94a3b8; font-weight: 500; font-size: 0.72rem; }
+.formula-eq {
+    color: #38bdf8;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    font-size: 0.76rem;
+}
+.formula-result {
+    background: rgba(34, 197, 94, 0.08);
+    border-radius: 6px;
+    padding: 6px 8px !important;
+    margin-top: 4px;
+}
+.formula-result .formula-eq { color: #22c55e; font-size: 0.85rem; font-weight: 700; }
+
+/* --- Image Properties Grid --- */
+.image-props-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+}
+.image-prop {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 7px 4px;
+    text-align: center;
+}
+.image-prop-label {
+    display: block;
+    font-size: 0.58rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+}
+.image-prop-value {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+/* --- Mystery Mode Panel --- */
+.mystery-panel {
+    background: linear-gradient(135deg, rgba(251,191,36,0.05), rgba(239,68,68,0.05));
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 12px;
+    padding: 14px;
+}
+.mystery-level-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(251,191,36,0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251,191,36,0.3);
+    margin-bottom: 8px;
+}
+.mystery-case-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.mystery-challenge {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+.mystery-score-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(34,197,94,0.08);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.mystery-score-label { font-size: 0.75rem; color: #94a3b8; }
+.mystery-score-val { font-size: 1.2rem; font-weight: 800; color: #22c55e; }
+
+/* --- Classroom Mode Panel --- */
+.classroom-panel {
+    background: linear-gradient(135deg, rgba(239,68,68,0.05), rgba(59,130,246,0.05));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px;
+}
+.class-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.class-team { padding: 10px; border-radius: 10px; text-align: center; }
+.class-team-a { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); }
+.class-team-b { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); }
+.class-team-name {
+    display: block; font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px;
+}
+.class-team-a .class-team-name { color: #ef4444; }
+.class-team-b .class-team-name { color: #3b82f6; }
+.class-team-score { display: block; font-size: 1.8rem; font-weight: 900; color: #f8fafc; }
+.class-round-info { text-align: center; font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px; }
+.class-turn-indicator {
+    text-align: center; padding: 6px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;
+}
+.class-turn-a { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+.class-turn-b { background: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid rgba(59,130,246,0.3); }
+.class-challenge-text {
+    text-align: center; padding: 10px;
+    background: rgba(251,191,36,0.08); border-radius: 8px;
+    margin-bottom: 10px; border: 1px solid rgba(251,191,36,0.15);
+}
+.challenge-name {
+    font-size: 0.9rem; font-weight: 800; color: #fbbf24;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;
+}
+.challenge-desc { font-size: 0.78rem; color: #e2e8f0; }
+
+/* --- FIRE LASER Button --- */
+.btn-fire {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    box-shadow: 0 4px 20px rgba(239,68,68,0.4);
+    position: relative;
+    overflow: hidden;
+}
+.btn-fire:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(239,68,68,0.6); }
+.btn-fire:active { transform: translateY(0); }
+.btn-fire.next {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+    box-shadow: 0 4px 20px rgba(14,165,233,0.4);
+}
+
+/* --- Canvas Area --- */
+.optics-canvas-wrap {
+    background: radial-gradient(ellipse at center, rgba(15,23,42,0.95), rgba(8,13,26,1));
+    border-radius: 14px;
+    padding: 4px;
+    border: 1px solid rgba(56,189,248,0.08);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+.optics-canvas-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 10px;
+    cursor: default;
+}
+
+/* --- Page Layout --- */
+.optics-page-wrap { max-width: 1600px; margin: 0 auto; padding: 0.75rem; }
+.optics-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 1rem;
+    height: calc(100vh - 65px);
+}
+.optics-sidebar {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56,189,248,0.2) transparent;
+}
+.optics-sidebar::-webkit-scrollbar { width: 4px; }
+.optics-sidebar::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 2px; }
+.optics-main { display: flex; flex-direction: column; gap: 0.5rem; }
+.optics-canvas-container { flex: 1; min-height: 550px; }
+.optics-canvas-container .optics-canvas-wrap { height: 100%; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .optics-layout { grid-template-columns: 1fr; height: auto; }
+    .optics-sidebar { max-height: 45vh; }
+    .optics-canvas-container { min-height: 350px; }
+    .class-team-score { font-size: 1.4rem; }
+}
