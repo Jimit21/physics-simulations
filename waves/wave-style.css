@@ -1,7 +1,7 @@
 /* Wave Superposition — specific styles */
 
 #wave-canvas {
-    background: #080d1a;
+    background: radial-gradient(ellipse at 50% 45%, #0d1629 0%, #060b16 80%);
 }
 
 /* Toggle switches */
